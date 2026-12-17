@@ -1,0 +1,27 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+}
+
+.navbar {
+    display: flex;
+    gap: 25px;
+    padding: 20px;
+    background: #172554;
+}
+
+.lien {
+    color: white;
+    text-decoration: none;
+}
+
+.actif {
+    color: #60a5fa;
+    font-weight: bold;
+}
+
+.container {
+    width: 85%;
+    margin: 30px auto;
+}
