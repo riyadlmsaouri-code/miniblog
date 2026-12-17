@@ -1,12 +1,14 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 import { API_URL } from "../api";
+import { useFavorites } from "../context/FavoritesContext";
 
 export default function PostDetail() {
 
     const { id } = useParams();
 
     const navigate = useNavigate();
+    const { isFavorite, toggleFavorite } = useFavorites();
 
     const { data: post, loading, error } =
         useFetch(API_URL + "/posts/" + id);
@@ -31,6 +33,13 @@ export default function PostDetail() {
             <h1>{post.title}</h1>
 
             <p>{post.body}</p>
+            <button onClick={() => toggleFavorite(post)}>
+
+              {isFavorite(post.id)
+        ? "★ Retirer des favoris"
+        : "☆ Ajouter aux favoris"}
+
+</button>
 
             <Link to={"/auteurs/" + post.userId}>
                 Voir l'auteur
