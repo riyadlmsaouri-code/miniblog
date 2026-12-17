@@ -2,6 +2,8 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 import { API_URL } from "../api";
 import { useFavorites } from "../context/FavoritesContext";
+import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
 
 export default function PostDetail() {
 
@@ -19,9 +21,9 @@ export default function PostDetail() {
         error: errorComments
     } = useFetch(API_URL + "/posts/" + id + "/comments");
 
-    if (loading) return <p>Chargement...</p>;
+    if (loading) return <Loader />;
 
-    if (error) return <p className="erreur">{error}</p>;
+    if (error) return <ErrorMessage message={error} />;
 
     return (
         <div>

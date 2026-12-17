@@ -1,6 +1,8 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 import { API_URL } from "../api";
+import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
 
 export default function UserProfile() {
 
@@ -17,9 +19,9 @@ export default function UserProfile() {
         error: errorPosts
     } = useFetch(API_URL + "/users/" + id + "/posts");
 
-    if (loading) return <p>Chargement...</p>;
+         if (loading) return <Loader />;
 
-    if (error) return <p className="erreur">{error}</p>;
+if (error) return <ErrorMessage message={error} />;
 
     return (
         <div>

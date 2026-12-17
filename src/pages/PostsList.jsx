@@ -2,6 +2,8 @@ import { useState } from "react";
 import useFetch from "../hooks/useFetch";
 import { API_URL } from "../api";
 import PostCard from "../components/PostCard";
+import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
 
 export default function PostsList() {
 
@@ -10,9 +12,9 @@ export default function PostsList() {
     const { data: posts, loading, error } =
         useFetch(API_URL + "/posts");
 
-    if (loading) return <p>Chargement...</p>;
+    if (loading) return <Loader />;
 
-    if (error) return <p className="erreur">{error}</p>;
+    if (error) return <ErrorMessage message={error} />;
 
     const filtered = posts.filter((post) =>
         post.title.toLowerCase().includes(search.toLowerCase())

@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 import { API_URL } from "../api";
+import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
 
 export default function UsersList() {
 
     const { data: users, loading, error } =
         useFetch(API_URL + "/users");
 
-    if (loading) return <p>Chargement...</p>;
+         if (loading) return <Loader />;
 
-    if (error) return <p className="erreur">{error}</p>;
+if (error) return <ErrorMessage message={error} />;
 
     return (
         <div>

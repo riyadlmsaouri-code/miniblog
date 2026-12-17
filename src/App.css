@@ -74,3 +74,116 @@ button {
 button:hover {
     background: #1d4ed8;
 }
+.home {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.home h1 {
+    font-size: 45px;
+    color: #172554;
+}
+
+.home p {
+    font-size: 18px;
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+.home-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 650px;
+    margin: 30px auto;
+    box-shadow: 0 2px 10px #00000015;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    resize: vertical;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #2563eb;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.loader {
+    text-align: center;
+    padding: 50px;
+    color: #2563eb;
+}
+
+.erreur {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+h1 {
+    color: #172554;
+}
+
+.navbar {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .home h1 {
+        font-size: 32px;
+    }
+
+    form {
+        padding: 18px;
+    }
+}
