@@ -1,8 +1,11 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
 import useFetch from "../hooks/useFetch";
 import { API_URL } from "../api";
+import PostCard from "../components/PostCard";
 
 export default function PostsList() {
+
+    const [search, setSearch] = useState("");
 
     const { data: posts, loading, error } =
         useFetch(API_URL + "/posts");
@@ -11,19 +14,28 @@ export default function PostsList() {
 
     if (error) return <p className="erreur">{error}</p>;
 
+    const filtered = posts.filter((post) =>
+        post.title.toLowerCase().includes(search.toLowerCase())
+    );
+
     return (
         <div>
+
             <h1>Liste des articles</h1>
 
-            <ul>
-                {posts.map((post) => (
-                    <li key={post.id}>
-                        <Link to={"/articles/" + post.id}>
-                            {post.title}
-                        </Link>
-                    </li>
-                ))}
-            </ul>
+            <input
+                type="search"
+                placeholder="Rechercher un article..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+            />
+
+            <p>{filtered.length} article(s) trouvé(s)</p>
+
+            {filtered.map((post) => (
+                <PostCard key={post.id} post={post} />
+            ))}
+
         </div>
     );
 }
