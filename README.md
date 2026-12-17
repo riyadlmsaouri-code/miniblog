@@ -1,16 +1,111 @@
-# React + Vite
+# MiniBlog Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Présentation
 
-Currently, two official plugins are available:
+MiniBlog Explorer est une application web développée avec React JS
+dans le cadre du module Développement Front-End.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Elle permet de consulter des articles, de découvrir leurs auteurs,
+de lire les commentaires et de gérer une liste de favoris.
 
-## React Compiler
+## Technologies utilisées
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React JS
+- JavaScript
+- React Router DOM
+- Vite
+- CSS
+- API REST JSONPlaceholder
+- LocalStorage
 
-## Expanding the ESLint configuration
+## Fonctionnalités
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Navigation entre les pages sans rechargement
+- Affichage des articles et des commentaires
+- Consultation des profils des auteurs
+- Recherche par titre en temps réel
+- Ajout et suppression des favoris
+- Sauvegarde des favoris dans localStorage
+- Création simulée d'un article
+- Gestion des erreurs et du chargement
+- Page 404
+
+## Installation
+
+```bash
+git clone https://github.com/riyadlmsaouri-code/miniblog.git
+cd miniblog
+npm install
+npm run dev
+```
+
+## Routes
+
+| Route | Description |
+|-------|-------------|
+| / | Page d'accueil |
+| /articles | Liste des articles |
+| /articles/:id | Détail d'un article |
+| /auteurs | Liste des auteurs |
+| /auteurs/:id | Profil d'un auteur |
+| /favoris | Liste des favoris |
+| /nouveau | Création d'un article |
+| * | Page introuvable |
+
+## Hooks utilisés
+
+- useState : gestion des états locaux
+- useEffect : appels API et sauvegarde des favoris
+- useContext : partage des favoris
+- useParams : récupération des identifiants
+- useNavigate : navigation et redirection
+- useFetch : hook personnalisé pour les requêtes GET
+- useMemo : mémorisation des résultats du filtrage
+
+## Bonus
+
+- Pagination de 10 articles par page
+- Optimisation du filtrage avec useMemo
+
+## API utilisée
+
+https://jsonplaceholder.typicode.com
+
+La création des articles est simulée par l'API.
+Les nouveaux articles ne sont pas enregistrés sur le serveur.
+
+## Captures d'écran
+
+### Accueil
+
+![Accueil](screenshots/accueil.png)
+
+### Articles
+
+![Articles](screenshots/articles.png)
+
+### Détail d'un article
+
+![Detail](screenshots/detail.png)
+
+### Auteurs
+
+![Auteurs](screenshots/auteurs.png)
+
+### Favoris
+
+![Favoris](screenshots/favoris.png)
+
+### Nouvel article
+
+![Nouveau](screenshots/nouveau.png)
+
+## Auteur
+
+Riyad Lemsaouri
+
+Développement Digital Full Stack - 2ème année
+
+ISTA Témara - OFPPT
+
+Année de formation 2026-2027
